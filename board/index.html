@@ -301,54 +301,46 @@ footer b{color:var(--dim)}
 
 <script>
 /* ============================================================
-   WEEK DATA — NFL Week 12 / CFB Week 13, entry "John-Curry" #1
-   Picks entered on Splash 2026-11-25. `away`/`home` are ESPN
+   WEEK DATA — NFL Week 13 / CFB Week 14, entry "John-Curry" #1
+   Picks entered on Splash 2026-12-03. `away`/`home` are ESPN
    abbreviations so rows bind to the live feed exactly; `sa`/`sh`
    carry Splash's label for that side where the two disagree.
    `line` is signed from the perspective of the picked team.
    ============================================================ */
 const WEEK = {
-  label: "NFL Week 12 · CFB Week 13",
+  label: "NFL Week 13 · CFB Week 14",
   year: 2026,
   seasontype: 2,   // 2 = regular season
-  nflWeek: 12,
-  cfbWeek: 13
+  nflWeek: 13,
+  cfbWeek: 14
 };
 
 const PICKS = [
-  {lg:"nfl", away:"GB"  , home:"LAR" , pick:"LAR" , line:-2.5, sh:"LA"},
-  {lg:"nfl", away:"CHI" , home:"DET" , pick:"DET" , line:+2.5, best:true},
-  {lg:"nfl", away:"PHI" , home:"DAL" , pick:"PHI" , line:+8.5},
-  {lg:"cfb", away:"TCU" , home:"TTU" , pick:"TCU" , line:+14.5},
-  {lg:"nfl", away:"KC"  , home:"BUF" , pick:"BUF" , line:-2.5, best:true},
-  {lg:"cfb", away:"NEB" , home:"IOWA", pick:"NEB" , line:+4.5},
-  {lg:"nfl", away:"DEN" , home:"PIT" , pick:"DEN" , line:-2.5, best:true},
-  {lg:"cfb", away:"FLA" , home:"FSU" , pick:"FSU" , line:+6.5},
-  {lg:"cfb", away:"TEX" , home:"TA&M", pick:"TA&M", line:+11.5, sh:"TXAM"},
-  {lg:"cfb", away:"ND"  , home:"SYR" , pick:"SYR" , line:+25.5},
-  {lg:"cfb", away:"MICH", home:"OSU" , pick:"MICH", line:+10.5},
-  {lg:"cfb", away:"LOU" , home:"UK"  , pick:"LOU" , line:-2.5},
-  {lg:"cfb", away:"USC" , home:"UCLA", pick:"USC" , line:-6.5},
-  {lg:"cfb", away:"DUKE", home:"WAKE", pick:"DUKE", line:+14.5},
-  {lg:"cfb", away:"OU"  , home:"MIZ" , pick:"MIZ" , line:-1.5, sa:"OKLA", sh:"MIZZ"},
-  {lg:"cfb", away:"BOIS", home:"CSU" , pick:"CSU" , line:+21.5, sa:"BSU"},
-  {lg:"cfb", away:"TENN", home:"VAN" , pick:"VAN" , line:+13.5},
-  {lg:"cfb", away:"PUR" , home:"IU"  , pick:"PUR" , line:+23.5, sh:"IND"},
-  {lg:"cfb", away:"WASH", home:"ORE" , pick:"WASH", line:+14.5},
-  {lg:"cfb", away:"AUB" , home:"ALA" , pick:"AUB" , line:+15.5},
-  {lg:"cfb", away:"ASU" , home:"ARIZ", pick:"ASU" , line:+9.5},
-  {lg:"cfb", away:"BAY" , home:"HOU" , pick:"BAY" , line:+5.5},
-  {lg:"nfl", away:"TEN" , home:"JAX" , pick:"JAX" , line:-14.5, sh:"JAC"},
-  {lg:"nfl", away:"NO"  , home:"CIN" , pick:"CIN" , line:-9.5},
-  {lg:"nfl", away:"NYG" , home:"IND" , pick:"IND" , line:+6.5},
-  {lg:"nfl", away:"BAL" , home:"HOU" , pick:"HOU" , line:-6.5},
-  {lg:"nfl", away:"NYJ" , home:"MIA" , pick:"MIA" , line:+3.5},
-  {lg:"nfl", away:"ATL" , home:"MIN" , pick:"MIN" , line:-6.5},
-  {lg:"nfl", away:"NE"  , home:"LAC" , pick:"NE"  , line:+1.5},
-  {lg:"nfl", away:"WSH" , home:"ARI" , pick:"ARI" , line:+7.5, sa:"WAS"},
-  {lg:"nfl", away:"SEA" , home:"SF"  , pick:"SEA" , line:+3.5},
-  {lg:"nfl", away:"LV"  , home:"CLE" , pick:"CLE" , line:-4.5},
-  {lg:"nfl", away:"CAR" , home:"TB"  , pick:"TB"  , line:-2.5}
+  {lg:"nfl", away:"KC"  , home:"LAR" , pick:"LAR" , line:+2.5, best:true, sh:"LA"},
+  {lg:"cfb", away:"JXST", home:"LIB" , pick:"JXST", line:+13.5, sa:"JVST"},
+  {lg:"cfb", away:"LT"  , home:"GASO", pick:"GASO", line:-2.5},
+  {lg:"cfb", away:"SDSU", home:"BOIS", pick:"BOIS", line:-16.5, sh:"BSU"},
+  {lg:"cfb", away:"TTU" , home:"UTAH", pick:"TTU" , line:+2.5},
+  {lg:"cfb", away:"NDSU", home:"UNM" , pick:"UNM" , line:-6.5},
+  {lg:"cfb", away:"TOL" , home:"BUFF", pick:"BUFF", line:+7.5},
+  {lg:"cfb", away:"WAKE", home:"MIA" , pick:"WAKE", line:+3.5},
+  {lg:"cfb", away:"AAMU", home:"PV"  , pick:"AAMU", line:+1.5},
+  {lg:"cfb", away:"TEX" , home:"UGA" , pick:"TEX" , line:+9.5},
+  {lg:"cfb", away:"UNT" , home:"UTSA", pick:"UNT" , line:+7.5, best:true},
+  {lg:"cfb", away:"UCLA", home:"IU"  , pick:"UCLA", line:+14.5, sh:"IND"},
+  {lg:"nfl", away:"WSH" , home:"TEN" , pick:"TEN" , line:+5.5, best:true, sa:"WAS"},
+  {lg:"nfl", away:"CIN" , home:"CLE" , pick:"CLE" , line:+7.5},
+  {lg:"nfl", away:"GB"  , home:"NO"  , pick:"NO"  , line:+6.5},
+  {lg:"nfl", away:"LAC" , home:"TB"  , pick:"LAC" , line:+6.5},
+  {lg:"nfl", away:"DET" , home:"ATL" , pick:"ATL" , line:+5.5},
+  {lg:"nfl", away:"SF"  , home:"NYG" , pick:"SF"  , line:-5.5},
+  {lg:"nfl", away:"JAX" , home:"CHI" , pick:"JAX" , line:+3.5, sa:"JAC"},
+  {lg:"nfl", away:"MIA" , home:"DEN" , pick:"DEN" , line:-15.5},
+  {lg:"nfl", away:"PHI" , home:"ARI" , pick:"ARI" , line:+4.5},
+  {lg:"nfl", away:"BUF" , home:"NE"  , pick:"NE"  , line:+9.5},
+  {lg:"nfl", away:"CAR" , home:"MIN" , pick:"MIN" , line:-6.5},
+  {lg:"nfl", away:"HOU" , home:"PIT" , pick:"PIT" , line:+2.5},
+  {lg:"nfl", away:"DAL" , home:"SEA" , pick:"SEA" , line:-6.5}
 ];
 
 /* ============================================================ */
@@ -359,7 +351,9 @@ const PICKS = [
 const stamp_ = "year=" + WEEK.year + "&seasontype=" + WEEK.seasontype + "&week=";
 const FEEDS = {
   nfl: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?" + stamp_ + WEEK.nflWeek,
-  cfb: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=400&" + stamp_ + WEEK.cfbWeek
+  cfb: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=400&" + stamp_ + WEEK.cfbWeek,
+  /* FCS games (e.g. SWAC title AAMU@PV) are not in groups=80; their rows bind as "cfb". */
+  fcs: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=81&limit=400&" + stamp_ + WEEK.cfbWeek
 };
 
 const $ = s => document.querySelector(s);
@@ -401,7 +395,7 @@ async function pull(){
     );
     for(const [lg, data] of res)
       for(const ev of (data.events || [])){
-        const g = normalize(lg, ev);
+        const g = normalize(lg === "fcs" ? "cfb" : lg, ev);
         if(g) games.set(key(lg, g.away, g.home), g);
       }
     lastOk = Date.now(); lastErr = null;
