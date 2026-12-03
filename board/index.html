@@ -396,7 +396,7 @@ async function pull(){
     for(const [lg, data] of res)
       for(const ev of (data.events || [])){
         const g = normalize(lg === "fcs" ? "cfb" : lg, ev);
-        if(g) games.set(key(lg, g.away, g.home), g);
+        if(g) games.set(key(g.lg, g.away, g.home), g);
       }
     lastOk = Date.now(); lastErr = null;
   }catch(err){ lastErr = err.message || String(err); }
