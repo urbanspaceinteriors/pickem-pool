@@ -346,9 +346,12 @@ const FEEDS = {
   cfb: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=400&" + stamp_ + WEEK.cfbWeek,
   /* FCS games (e.g. SWAC title AAMU@PV) are not in groups=80; their rows bind as "cfb". */
   fcs: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=81&limit=400&" + stamp_ + WEEK.cfbWeek,
-  /* FCS postseason (Celebration Bowl PV@SCST, 12/12/26) lives under seasontype=3 week=1. */
+  /* Postseason: ESPN puts every bowl (FBS bowls + CFP, FCS playoffs + Celebration Bowl)
+     under seasontype=3 week=1. Rows bind as "cfb". */
+  cfbbowl: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&limit=400&year=" + WEEK.year + "&seasontype=3&week=1",
   fcsbowl: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=81&limit=400&year=" + WEEK.year + "&seasontype=3&week=1"
 };
+const FEED_LG = { fcs: "cfb", cfbbowl: "cfb", fcsbowl: "cfb" };
 
 const $ = s => document.querySelector(s);
 const games = new Map();
@@ -389,7 +392,7 @@ async function pull(){
     );
     for(const [lg, data] of res)
       for(const ev of (data.events || [])){
-        const g = normalize(lg.startsWith("fcs") ? "cfb" : lg, ev);
+        const g = normalize(FEED_LG[lg] || lg, ev);
         if(g) games.set(key(g.lg, g.away, g.home), g);
       }
     lastOk = Date.now(); lastErr = null;
